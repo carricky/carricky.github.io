@@ -49,7 +49,14 @@ group :al_folio_plugins do
     gem 'al_cookie', '= 1.0.0'
 
     gem 'al_analytics', '= 1.0.0'
-    gem 'al_citations', '= 1.0.1'
+    # NOTE (2026-11-11, GHSA-8474-xrp6-wh69 / CVE-2026-126080): the released
+    # al_citations 1.0.1 pins activesupport < 8.0, but the only patched
+    # activesupport releases are 8.0.5.2 / 8.1.4.1 (7.2 gets no patch), so
+    # bundler cannot resolve a fixed activesupport from RubyGems. Upstream
+    # main relaxed the constraint to < 9.0 in ef8ab02f but never cut a new
+    # release, so track main at a pinned commit. Revert to the RubyGems
+    # release once al_citations ships a version allowing activesupport 8.
+    gem 'al_citations', git: 'https://github.com/al-org-dev/al-citations.git', ref: 'b55297f8613d550f4d54c59e11c7c8899d34376d'
     gem 'al_ext_posts', '= 1.0.1'
     gem 'al_img_tools', '= 1.0.2'
     gem 'al_search', '= 1.0.2'
